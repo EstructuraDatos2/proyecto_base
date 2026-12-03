@@ -11,8 +11,8 @@
 #include <string.h>
 
 static TileMap map;
-static Entity player = { 5, 5, 1, 1, '@' };
-static Entity enemy = { 8, 6, 2, 1, 'E' };
+// static Entity player = { 5, 5, 1, 1, "@", "1"};
+static Entity player = { 8, 6, 2, 1, "@>", "10"};
 char colision[20];
 
 // PROTOTIPOS
@@ -50,7 +50,7 @@ void level1_update() {
         nextPlayer.y = nextY;
 
         // Comprobamos si colisiona con el enemigo
-        strcpy(colision, entity_collides(&nextPlayer, &enemy) ? "COLISION" : "");
+        // strcpy(colision, entity_collides(&nextPlayer, &enemy) ? "COLISION" : "");
 
         if(map.tiles[nextY][nextX] == 'D' && nextX == 27 && nextY == 6) {
             engine_set_scene(&level2Scene);
@@ -68,7 +68,7 @@ void level1_render() {
     renderer_set_viewport(1, 2);
     renderer_draw_text(8, 0, "FRONT YARD");
     renderer_draw_map(&map);
-    renderer_draw_entity(&enemy);
+    // renderer_draw_entity(&enemy);
     renderer_draw_entity(&player);
     renderer_draw_text(1, 14, "HP: 100");
     renderer_draw_text(1, 15, colision);
