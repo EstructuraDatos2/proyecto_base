@@ -8,7 +8,7 @@
 #include "../../tilemap.h"
 
 static TileMap map;
-static Entity player = { 1, 6, 1, 1, '@' };
+static Entity player = { 1, 6, 1, 1, "@>", "10"};
 
 // PROTOTIPOS
 void level2_init();

@@ -8,7 +8,8 @@ typedef struct {
     int width;
     int height;
 
-    char sprite;
+    const char* sprite;
+    const char* collisionMask;
 } Entity;
 
 #endif

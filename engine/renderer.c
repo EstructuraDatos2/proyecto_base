@@ -69,7 +69,16 @@ void renderer_draw_entity(Entity* entity) {
                 continue;
             }
 
-            screen[screenY * screenWidth + screenX] = entity->sprite;
+            char character = entity->sprite[
+                y * entity->width + x
+            ];
+
+            // El espacio representa una celda transparente.
+            if (character == ' ') {
+                continue;
+            }
+
+            screen[screenY * screenWidth + screenX] = character;
         }
     }
 }
